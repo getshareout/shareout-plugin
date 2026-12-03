@@ -1,6 +1,6 @@
 {
   "name": "shareout-skill",
-  "version": "2.88.1",
+  "version": "2.88.2",
   "updated_at": "2026-12-02T19:00:00Z",
   "skill_endpoint": "/v1/skill",
   "parts": {
