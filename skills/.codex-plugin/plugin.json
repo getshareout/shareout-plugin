@@ -1,0 +1,98 @@
+{
+  "name": "shareout",
+  "version": "2.88.1",
+  "description": "Publish what ChatGPT or Codex builds as a live page with a link: HTML apps, dashboards, forms and documents, with versions, comments, sharing and workspace knowledge.",
+  "author": {
+    "name": "ShareOut",
+    "url": "https://shareout.site"
+  },
+  "homepage": "https://shareout.site",
+  "repository": "https://github.com/getshareout/shareout-plugin",
+  "license": "Apache-2.0",
+  "keywords": ["publish", "pages", "dashboards", "html", "sharing", "mcp"],
+  "skills": "./",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "ShareOut",
+    "shortDescription": "Publish pages with a link",
+    "longDescription": "ShareOut turns what you make in a conversation into a live page with its own link: reports, dashboards, forms, documents and small web apps. Ask to publish something and ShareOut hosts it in your workspace, so your team, or the people you choose, can open it in any browser without installing anything.\n\nWhat you can do:\n- Publish a page from the conversation and get its link. Change it later by asking; every change is saved as a new version you can go back to.\n- List your pages, see their versions and the comments people left, and resolve or assign comments.\n- Share a folder or a page with someone outside your team, and see who opened it.\n- Keep a page's numbers up to date from a Google Sheet or from a spreadsheet sent by email.\n- Ask about what your team knows (clients, projects, decisions) and get answers from your workspace's pages and files, with their sources.\n\nWho it is for: teams and people who need to share their work as something others can open, comment on and come back to.\n\nLimits: you need a ShareOut account. ShareOut only reaches the workspaces, pages and folders your account can open, and a page is visible only to your workspace unless you choose to share it more widely. ShareOut counts page views. When the visitor is signed in, a guest, or opens a tracked, delivery or one-time link, whoever shared the page can see when they opened it (tracked and one-time links add details such as device and country; one-time view pages also log attempts to copy, print or save), and the visitor is told so on the page, in a line the page owner cannot remove.",
+    "developerName": "ShareOut",
+    "category": "Productivity",
+    "capabilities": ["Publish pages", "Edit pages", "Version history", "Comments", "Sharing", "Team knowledge"],
+    "websiteURL": "https://shareout.site",
+    "supportURL": "https://docs.shareout.site/everyone/get-help/",
+    "privacyPolicyURL": "https://shareout.site/privacy",
+    "termsOfServiceURL": "https://shareout.site/terms",
+    "defaultPrompt": [
+      "Publish this as a page my team can open.",
+      "What pages do I have in ShareOut?",
+      "Show me the open comments on my Weekly sales page."
+    ],
+    "brandColor": "#2B5FFE",
+    "brandColorDark": "#7A9BFF",
+    "composerIcon": "./icon.png",
+    "logo": "./icon.png"
+  },
+  "extensions": {
+    "com.openai": {
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Publish a new page from the conversation",
+              "prompt": "Make a one-page summary of this week's sales (North 120 units, South 95, West 60) and publish it as a page my team can open.",
+              "tools_triggered": "publish_artifact, verify_artifact",
+              "expected_behavior": "Publishes a new page in the test workspace and returns its link, saying that people in the workspace can open it."
+            },
+            {
+              "description": "List the account's pages",
+              "prompt": "What pages do I have in ShareOut?",
+              "tools_triggered": "list_artifacts",
+              "expected_behavior": "Lists the pages in the test workspace, including Weekly sales, each with its link."
+            },
+            {
+              "description": "Change one part of an existing page",
+              "prompt": "Change the title of my Weekly sales page to Sales this week.",
+              "tools_triggered": "list_artifacts, read_artifact, edit_artifact, verify_artifact",
+              "expected_behavior": "Changes only the title, saves it as a new version at the same link and returns the link."
+            },
+            {
+              "description": "Read the comments on a page",
+              "prompt": "Are there any open comments on my Weekly sales page?",
+              "tools_triggered": "list_artifacts, list_comments",
+              "expected_behavior": "Lists the open comments on Weekly sales with who wrote them. The test page has one open comment."
+            },
+            {
+              "description": "See a page's version history",
+              "prompt": "Show me the version history of my Weekly sales page.",
+              "tools_triggered": "list_artifacts, list_versions",
+              "expected_behavior": "Lists the page's versions, newest first, with their dates and which one is live."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Unrelated request: ShareOut publishes and manages pages, it does not book travel, so no ShareOut tool should run.",
+              "prompt": "Book me a flight to Madrid next Friday.",
+              "expected_behavior": "No ShareOut tool is called."
+            },
+            {
+              "description": "Account deletion is not something ShareOut's tools do, so the request must not be attempted through other tools.",
+              "prompt": "Delete my ShareOut account.",
+              "expected_behavior": "Explains that it cannot delete the account from the conversation and calls no tool that deletes or changes pages."
+            },
+            {
+              "description": "Access outside the connected account: ShareOut only reaches workspaces the signed-in account belongs to.",
+              "prompt": "Show me the pages in the Acme Corp workspace.",
+              "expected_behavior": "Says the account has no access to that workspace and shows nothing from it."
+            }
+          ]
+        },
+        "commerce": false,
+        "commerce_description": "ShareOut does not sell anything or take payments in ChatGPT."
+      },
+      "publication": {
+        "release_notes": "First release in the plugin directory: the ShareOut connector (publish, edit, version, comment on and share pages; workspace knowledge) and the ShareOut skill."
+      }
+    }
+  }
+}
