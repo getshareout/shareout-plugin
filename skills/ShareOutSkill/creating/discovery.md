@@ -25,7 +25,7 @@ Who opens it? This sets visibility and auth.
 | Owner only | `private` | Default for drafts and personal tools. |
 | Specific invited people | `private` + `share_with` | Per-email; viewers sign in (Google or email code). |
 | A whole workspace | `workspace` | Everyone in the artifact's workspace (needs `workspace_id`). |
-| The internet | `public` | Anyone on the internet with the link; discoverable/listed. Teams may gate this — see [../team/publish-governance.md](../team/publish-governance.md). |
+| The internet | `public` | Anyone on the internet with the link; discoverable/listed. Teams may gate this — see ../team/publish-governance.md. |
 
 Audience also picks the *aesthetic* — a finance dashboard, a kid's quiz, and a luxury deck want different design reads. Carry that into [design-choice.md](design-choice.md).
 
@@ -53,12 +53,12 @@ What should happen once it's live? This is where artifacts earn their keep — a
 | Just a share link | nothing extra |
 | Collect data from viewers | [../patterns/forms.md](../patterns/forms.md), [../sdk/table.md](../sdk/table.md) |
 | Notify owner / send email | [../sdk/email.md](../sdk/email.md) |
-| Scheduled delivery (Slack/email/sheet) | [../api/jobs.md](../api/jobs.md), [../api/destinations.md](../api/destinations.md) |
-| Refresh a snapshot on a schedule | [../api/jobs.md](../api/jobs.md#querysnapshotconfig) |
-| Query → summarize → deliver (automation) | [../agents/crew.md](../agents/crew.md) |
-| Alert when a number crosses a threshold | [../api/metric-alerts.md](../api/metric-alerts.md) |
-| Receive / act on inbound email | [../integrations/inbound-email.md](../integrations/inbound-email.md) |
-| Let viewers chat with AI in the page | [../agents/overview.md](../agents/overview.md) |
+| Scheduled delivery (Slack/email/sheet) | ../api/jobs.md, ../api/destinations.md |
+| Refresh a snapshot on a schedule | ../api/jobs.md |
+| Query → summarize → deliver (automation) | ../agents/crew.md |
+| Alert when a number crosses a threshold | ../api/metric-alerts.md |
+| Receive / act on inbound email | ../integrations/inbound-email.md |
+| Let viewers chat with AI in the page | ../agents/overview.md |
 
 **Delivery gotcha:** if the artifact is delivered by screenshot (Slack/PDF/thumbnail/email), charts must be **SVG** (e.g. Plotly), not `<canvas>` — server-side capture renders canvas blank. See [stack.md](stack.md#charts).
 

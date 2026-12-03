@@ -42,6 +42,6 @@ document.querySelector('#logo').src = logoUrl;
 
 ## Related
 
-- [../team/assets.md](../team/assets.md) — upload, folders, versions, comments, client delivery
+- ../team/assets.md — upload, folders, versions, comments, client delivery
 - [blobs.md](blobs.md) — per-artifact file storage (not workspace-scoped)
 - [overview.md](overview.md) — SDK loading and manifest

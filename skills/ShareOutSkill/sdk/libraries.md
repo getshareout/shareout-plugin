@@ -4,7 +4,7 @@ Import a private, versioned JavaScript module your workspace (or your own accoun
 published — like importing a CDN library, but scoped to you. Access via `sdk.lib(name)`.
 
 Requires a **Teams or Enterprise** plan to *publish* modules (see
-[../team/libraries.md](../team/libraries.md)); any artifact in scope can *import* them.
+../team/libraries.md); any artifact in scope can *import* them.
 
 ## Method
 
@@ -61,5 +61,5 @@ import URLs keep resolving forever.
 
 ## Related
 
-- [Workspace Library (Teams)](../team/libraries.md) — publishing, scopes, endpoints
+- Workspace Library (Teams) — publishing, scopes, endpoints
 - [Manifest](../core/html-spec/manifest.md) — declaring sources

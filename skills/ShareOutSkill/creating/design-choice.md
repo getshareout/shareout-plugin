@@ -26,7 +26,7 @@ Offer this every time. Reference: [../modules/ui/overview.md](../modules/ui/over
 
 ### 2. Workspace house style
 
-If the user is on a Teams workspace with context files defining brand, voice, or CSS overrides, **use them** — they outrank the defaults. You should already have pulled these in step 1 of [overview.md](overview.md). Apply the workspace fonts, colors, and tone. Reference: [../team/workspace-context.md](../team/workspace-context.md).
+If the user is on a Teams workspace with context files defining brand, voice, or CSS overrides, **use them** — they outrank the defaults. You should already have pulled these in step 1 of [overview.md](overview.md). Apply the workspace fonts, colors, and tone. Reference: ../team/workspace-context.md.
 
 ### 3. Bespoke elevated look
 
@@ -57,9 +57,9 @@ The tells that scream "auto-generated" (full ban list + pre-ship checklist in [.
 
 When building a specific type, also read its visual guide:
 
-- Dashboards: [../modules/dashboards/design/README.md](../modules/dashboards/design/README.md)
-- Slides: [../modules/slides/design/README.md](../modules/slides/design/README.md)
-- Mobile/PWA: [../modules/mobile/design/README.md](../modules/mobile/design/README.md)
+- Dashboards: ../modules/dashboards/design/README.md
+- Slides: ../modules/slides/design/README.md
+- Mobile/PWA: ../modules/mobile/design/README.md
 
 ## Related
 

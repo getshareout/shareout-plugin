@@ -57,4 +57,4 @@ Never put a viewer's results into `sdk.json`, tables or datasets: those are shar
 everyone who opens the page.
 
 See also: [connections.md](connections.md) (owner-shared credentials),
-[../team/workspace-connections.md](../team/workspace-connections.md).
+../team/workspace-connections.md.

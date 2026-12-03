@@ -332,4 +332,4 @@ interface CommentThread {
 
 ## Related
 
-- [REST API overview](../api/overview.md) — auth and base URLs; the comment routes above are `/v1/data/{artifactId}/comments/*`
+- REST API overview — auth and base URLs; the comment routes above are `/v1/data/{artifactId}/comments/*`

@@ -145,9 +145,9 @@ Authorization: Bearer so_xxx
 }
 ```
 
-For a **data-driven report email** whose numbers change each run, don't hardcode `html`. Set `useArtifactEmailHtml: true` and have the page publish `window.__shareoutExport = { emailSubject, emailHtml, csv }` then `window.__shareoutReady = true` — the worker re-renders the live artifact (owner-authed) and sends that. The `emailHtml` must be inline-styled. See [api/jobs.md → Data-driven report emails](../api/jobs.md#live-render) for the full contract.
+For a **data-driven report email** whose numbers change each run, don't hardcode `html`. Set `useArtifactEmailHtml: true` and have the page publish `window.__shareoutExport = { emailSubject, emailHtml, csv }` then `window.__shareoutReady = true` — the worker re-renders the live artifact (owner-authed) and sends that. The `emailHtml` must be inline-styled. See api/jobs.md → Data-driven report emails for the full contract.
 
-See [api/jobs.md](../api/jobs.md) for full reference.
+See api/jobs.md for full reference.
 
 ## Templates {#templates}
 
@@ -290,6 +290,6 @@ const allTemplates = await sdk.templates.list('all');
 
 ## Related
 
-- [REST API: Templates](../api/templates.md) - REST endpoints
-- [REST API: Jobs](../api/jobs.md) - Using templates in scheduled jobs
+- REST API: Templates - REST endpoints
+- REST API: Jobs - Using templates in scheduled jobs
 - [Patterns: Forms](../patterns/forms.md) - Form patterns

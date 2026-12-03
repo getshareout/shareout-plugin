@@ -76,8 +76,8 @@ else {
 
 Datasets are written by **materializing** a query or pushing rows — see
 [connections.md](connections.md) `materialize()` — or by a spreadsheet kept in sync
-([../integrations/spreadsheet-sync.md](../integrations/spreadsheet-sync.md)) or emailed to the page
-([../integrations/inbound-email.md](../integrations/inbound-email.md#update-a-pages-data-by-email)).
+(../integrations/spreadsheet-sync.md) or emailed to the page
+(../integrations/inbound-email.md).
 They are read-only via this store.
 
 ## Limits

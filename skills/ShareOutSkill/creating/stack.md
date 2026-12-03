@@ -66,7 +66,7 @@ Put critical content in the entrypoint markup so first paint is instant (no blan
 - **Multi-page** = several views inside *one* document via `data-shareout-page` (drives the editor outline + in-artifact nav). See [../core/html-spec/pages.md](../core/html-spec/pages.md).
 - **Multi-file** = several physical files in the `files` array, served at sub-paths. Use for separate stylesheets/scripts, true separate HTML pages, or assets.
 
-Full skeletons: [blueprint.md](blueprint.md). Publish payload shape: [../api/artifacts.md](../api/artifacts.md).
+Full skeletons: [blueprint.md](blueprint.md). Publish payload shape: ../api/artifacts.md.
 
 ## Assets & egress — where each file should live
 

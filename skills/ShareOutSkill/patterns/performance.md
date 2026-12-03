@@ -38,7 +38,7 @@ Need a library that is not in the set? A workspace admin registers it with
 `POST /v1/workspaces/{id}/vendor-packages` (`{"package":"highcharts"}`), and the
 instance operator can add packages instance-wide with `VENDOR_PACKAGES_EXTRA` or lift
 the list entirely with `VENDOR_ALLOW_ANY=1` — see
-[../team/libraries.md](../team/libraries.md).
+../team/libraries.md.
 
 Anything still outside the vendored set (`plotly.js*`, `d3`, `chart.js`, `echarts`,
 `apexcharts`, `mermaid`, `lodash`, `dayjs`, `date-fns`, `luxon`, `papaparse`, `marked`,
@@ -59,7 +59,7 @@ the end of `<body>` — a synchronous `<script>` mid-page blocks everything afte
 
 1. **Ship real static HTML.** Headings, layout, labels, units, empty states — in the markup. The page should look like itself before any JS runs.
 2. **First-paint data from `json`/`table`.** These are prefetched server-side and injected into the page, so `await sdk.json.get('snapshot')` resolves with **zero network round-trip**. Read a precomputed key.
-3. **Don't run live queries on load.** `connection.query()` and dashboard `execute` hit the source live (1–3s). Precompute them into `sdk.json` (or a table) with a scheduled `query_snapshot` job or `conn.materialize(...)`, then read the snapshot. See [../sdk/connections.md](../sdk/connections.md), [../api/jobs.md](../api/jobs.md#querysnapshotconfig).
+3. **Don't run live queries on load.** `connection.query()` and dashboard `execute` hit the source live (1–3s). Precompute them into `sdk.json` (or a table) with a scheduled `query_snapshot` job or `conn.materialize(...)`, then read the snapshot. See [../sdk/connections.md](../sdk/connections.md), ../api/jobs.md.
 4. **Load in parallel, hydrate per section.** If you must fetch at runtime, `Promise.all` the calls and fill each section as its data arrives — don't `await` them one-by-one before rendering anything.
 5. **Signal readiness when painted.** Call `ShareOut.ready()` after your render completes (tables drawn, charts mounted) to remove the skeleton at the exact right moment. If you omit it the SDK auto-detects readiness (network-idle); calling it is just crisper, especially for chart-heavy pages.
 
@@ -74,7 +74,7 @@ await mountCharts(s);   // draw charts
 ShareOut.ready();       // hide the skeleton now that the page is painted
 ```
 
-Refresh the `snapshot` key on a schedule with a `query_snapshot` job (deterministic SQL → json) so the live warehouse hit happens off the critical path. See [../agents/crew.md](../agents/crew.md).
+Refresh the `snapshot` key on a schedule with a `query_snapshot` job (deterministic SQL → json) so the live warehouse hit happens off the critical path. See ../agents/crew.md.
 
 ## Live query on load (slow — avoid)
 

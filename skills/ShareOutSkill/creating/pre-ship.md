@@ -1,7 +1,7 @@
 # Pre-ship — the self-QA gate
 
 The loop is **publish → verify → fix**: tick this list, publish, then run
-[`POST /v1/artifacts/{id}/verify`](../api/verify.md) (MCP: `verify_artifact`) and fix what
+`POST /v1/artifacts/{id}/verify` (MCP: `verify_artifact`) and fix what
 it reports before you hand over the link. Verify sees the page the way viewers get it —
 desktop and phone, with script errors, failed files, blocked CDNs, accessibility,
 overflow and tap targets — and catches most of the boxes below that can be checked by
@@ -82,12 +82,12 @@ curl -sS -X POST "$ORIGIN/v1/artifacts/$ID/verify" -H "Authorization: Bearer $TO
 ```
 
 Fix every `error` (each has `where` and a `hint`), then the warnings, publish again and
-verify again until `status` is `pass`. See [../api/verify.md](../api/verify.md).
+verify again until `status` is `pass`. See ../api/verify.md.
 
 ## Related
 
 - [stack.md](stack.md) — the rules being verified here
 - [../modules/ui/taste.md](../modules/ui/taste.md#pre-ship-checklist) — the deep design checklist
 - [overview.md](overview.md) — the full build flow
-- [../api/artifacts.md](../api/artifacts.md) — publish + editor_readiness
-- [../api/verify.md](../api/verify.md) — verify a published page (desktop + phone)
+- ../api/artifacts.md — publish + editor_readiness
+- ../api/verify.md — verify a published page (desktop + phone)

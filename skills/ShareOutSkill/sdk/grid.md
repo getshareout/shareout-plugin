@@ -82,11 +82,11 @@ await grid.render('#app');
 
 Omit `columns` to infer them from the first page of rows (`id`, `createdAt`, `updatedAt` are hidden).
 
-> **Per-viewer isolation & multi-tenant:** the grid reads/writes the underlying table, so the same server-side access rules apply. See [core/access-policy.md](../core/access-policy.md). Client-side column config does not secure data.
+> **Per-viewer isolation & multi-tenant:** the grid reads/writes the underlying table, so the same server-side access rules apply. See core/access-policy.md. Client-side column config does not secure data.
 
 ## Google Sheets source
 
-Display and edit a connected Google Sheet inside your artifact. Reuses the Sheets connector — see [integrations/google-sheets.md](../integrations/google-sheets.md) for connecting/authorizing.
+Display and edit a connected Google Sheet inside your artifact. Reuses the Sheets connector — see integrations/google-sheets.md for connecting/authorizing.
 
 ```javascript
 const grid = sdk.grid('sales', {

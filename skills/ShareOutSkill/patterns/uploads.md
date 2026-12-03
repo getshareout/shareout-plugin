@@ -151,4 +151,4 @@ the promise is pending.
 
 - [Overview](overview.md) - All patterns
 - [SDK: Blobs](../sdk/blobs.md) - Blob methods
-- [API: Blobs](../api/blobs.md) - REST endpoints
+- API: Blobs - REST endpoints

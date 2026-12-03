@@ -155,7 +155,7 @@ const rows = (bqResp.rows || []).map(row => {
 });
 ```
 
-Provider-specific endpoint paths: see [../integrations/overview.md](../integrations/overview.md)
+Provider-specific endpoint paths: see ../integrations/overview.md
 and each provider doc. `sdk.platform.provider(id).execute(endpointId, opts)` always hits
 `/platform/{providerId}/{endpointId}/execute` under the hood; `sdk.platform.execute(providerId, endpointId, opts)`
 is the one-call shortcut for the same thing.
@@ -163,7 +163,7 @@ is the one-call shortcut for the same thing.
 Under an `access_policy` (row-level scope), a scoped viewer can only run a query the author
 declared in `access_policy.queries`, by name: `execute(endpointId, { query: '<name>' })`.
 `connectionId` is optional then (the declaration names the connection) and `params` is ignored.
-See [../core/access-policy.md](../core/access-policy.md).
+See ../core/access-policy.md.
 
 On a **workspace** data source shared with the team (one credential for everyone), SQL providers
 (BigQuery, Snowflake, Redshift, Aurora, Supabase) run **one read-only statement** per call — a
@@ -175,7 +175,7 @@ source or is a workspace owner/admin. Write SQL plainly: text with a `$`, `'''` 
 backslash in a string, `#` or `//` is read strictly (forbidden words count inside strings too),
 and a query whose comment markers sit inside quoted text there is refused as too complex.
 
-**Who can use the source** (see [../team/data-source-access.md](../team/data-source-access.md)): a
+**Who can use the source** (see ../team/data-source-access.md): a
 page runs with the viewer's access and every author's (owner and whoever saved a version). When
 either lacks it, `execute` and `prepare` answer `403 DATA_SOURCE_FORBIDDEN` (`LIMITED_ACCESS` when
 an External member's type is the reason) — show "You don't have access to this data source — ask a
@@ -235,7 +235,7 @@ async function fetchAllBqRows(sdk, connectionId, projectId, sql) {
 ```
 
 For very large extracts, prefer [connections.md](connections.md) materialize or a scheduled
-[`query_snapshot`](../api/jobs.md#querysnapshotconfig) job instead of paging in the browser.
+`query_snapshot` job instead of paging in the browser.
 
 ## Parallel queries
 
@@ -256,7 +256,7 @@ If you target an older SDK, run warehouse queries sequentially or upgrade the wo
 
 Live connection queries are **not** available to password-only viewers — they never hold a ShareOut user identity. For **public** dashboards, use **materialize** so reads come from dataset/table, not live credentials.
 
-Per-user workspace connectors return `403` with `code: "CREDENTIALS_REQUIRED"` until the member calls `PUT /v1/workspaces/{id}/connections/{connectionId}/my-credentials`. Full Teams guide: [../team/workspace-connections.md](../team/workspace-connections.md).
+Per-user workspace connectors return `403` with `code: "CREDENTIALS_REQUIRED"` until the member calls `PUT /v1/workspaces/{id}/connections/{connectionId}/my-credentials`. Full Teams guide: ../team/workspace-connections.md.
 
 For **public dashboards** that must work for any viewer, use **materialize**:
 
@@ -295,5 +295,5 @@ await sdk.connection('mixpanel').materialize({
 - [connections.md](connections.md) — generic REST connections + materialize
 - [datasets.md](datasets.md) — read materialized extracts
 - [overview.md](overview.md) — SDK loading and errors
-- [../integrations/overview.md](../integrations/overview.md) — provider setup (workspace admin)
+- ../integrations/overview.md — provider setup (workspace admin)
 - [../patterns/dashboards.md](../patterns/dashboards.md) — dashboard layout patterns

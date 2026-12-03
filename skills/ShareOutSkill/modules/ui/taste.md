@@ -56,7 +56,7 @@ Pick **one** design language and stay in it. Don't mix warm-minimalist with brut
 - **Don't repeat the same layout family** section after section. An 8-section page should use several different arrangements.
 - **Optical alignment.** Align titles, prices, and CTAs across side-by-side cards; pin card actions to the bottom so they form a clean line.
 - **Desktop nav on one line**, compact height. A two-line wrapping nav reads as broken.
-- **Mobile-first.** Stack columns, full-width charts, 44px+ touch targets, test at a phone width. See [../mobile/design/README.md](../mobile/design/README.md).
+- **Mobile-first.** Stack columns, full-width charts, 44px+ touch targets, test at a phone width. See ../mobile/design/README.md.
 
 ## Depth, borders, shadows
 
@@ -131,6 +131,6 @@ Tick these honestly before you publish. If one can't be ticked, it's not done.
 
 When building a specific artifact type, also read its visual guidelines — they go deeper on archetypes, density, and patterns:
 
-- Dashboards: [../dashboards/design/README.md](../dashboards/design/README.md) (widget density, 60/30/10 color, archetypes)
-- Slides: [../slides/design/README.md](../slides/design/README.md) (one-idea slides, type scale, font pairings)
-- Mobile/PWA: [../mobile/design/README.md](../mobile/design/README.md) (thumb zone, touch targets, platform conventions)
+- Dashboards: ../dashboards/design/README.md (widget density, 60/30/10 color, archetypes)
+- Slides: ../slides/design/README.md (one-idea slides, type scale, font pairings)
+- Mobile/PWA: ../mobile/design/README.md (thumb zone, touch targets, platform conventions)

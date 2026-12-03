@@ -165,4 +165,4 @@ img.src = so.files.getUrl('dlv_abc123');   // → /v1/files/dlv_abc123/content (
 
 - [files.md](files.md) — workspace files (`sdk.files`, `dlv_*`) across artifacts
 - [Patterns: Uploads](../patterns/uploads.md) - Upload UI patterns
-- [REST API: Blobs](../api/blobs.md) - REST endpoints
+- REST API: Blobs - REST endpoints

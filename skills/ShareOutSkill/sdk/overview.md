@@ -106,7 +106,7 @@ try {
 | `sdk.json` | [json.md](json.md) | Key-value storage (Tier 1) |
 | `sdk.table(name)` | [table.md](table.md) | Structured records (Tier 2) |
 | `sdk.grid(name)` | [grid.md](grid.md) | Editable spreadsheet grid (table or Sheets source) |
-| `sdk.workspace.table(name)` | [team/workspace-tables.md](../team/workspace-tables.md) | Share a table across artifacts in a workspace (Teams) |
+| `sdk.workspace.table(name)` | team/workspace-tables.md | Share a table across artifacts in a workspace (Teams) |
 | `sdk.knowledge.search(q, {limit, full})` | [knowledge.md](knowledge.md) | Search the workspace Knowledge from the page (signed-in members only); `full: true` = whole passages, not ~700-char snippets |
 | `sdk.realtime(docId)` | [realtime.md](realtime.md) | Y.js collaboration (Tier 3) |
 | `sdk.blobs` | [blobs.md](blobs.md) | Per-artifact file storage (direct-from-R2) |
@@ -120,8 +120,8 @@ try {
 | `sdk.email` | [email.md](email.md) | Outbound email |
 | `sdk.comments` | [comments.md](comments.md) | Threaded comments |
 | `sdk.python` | [python.md](python.md) | Run Python in the browser |
-| `sdk.slides` | [../modules/slides/sdk-api.md](../modules/slides/sdk-api.md) | Presentations |
-| `sdk.agent` | [../agents/overview.md](../agents/overview.md) | AI chat |
+| `sdk.slides` | ../modules/slides/sdk-api.md | Presentations |
+| `sdk.agent` | ../agents/overview.md | AI chat |
 
 ## Data Tiers
 

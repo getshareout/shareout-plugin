@@ -5,7 +5,7 @@ optionally **materialize** the result into a durable dataset or table. Access vi
 `sdk.connection(name)`. Connections are defined once (artifact- or workspace-scoped)
 with encrypted credentials; the artifact references them by name.
 
-> **Teams workspaces:** Connectors can be **shared** (one team token) or **per-user** (each member saves their own token). See [../team/workspace-connections.md](../team/workspace-connections.md).
+> **Teams workspaces:** Connectors can be **shared** (one team token) or **per-user** (each member saves their own token). See ../team/workspace-connections.md.
 
 > **Artifact authors:** If the dashboard queries live data on page load, read
 > [live-data.md](live-data.md) first (sandbox auth, `ShareOut.create()`, response
@@ -93,7 +93,7 @@ POST /v1/jobs
 ```
 
 The Worker runs the query off the serving path and rewrites the extract; reads stay
-direct-from-R2. See [../api/jobs.md](../api/jobs.md) for the job API.
+direct-from-R2. See ../api/jobs.md for the job API.
 
 ## Notes / limits
 
@@ -116,4 +116,4 @@ data comes from and how to rebuild it — viewers see it in the page's **Data** 
 - [datasets.md](datasets.md) — read materialized extracts (direct-from-R2)
 - [table.md](table.md) — query materialized rows server-side
 - [../patterns/data-provenance.md](../patterns/data-provenance.md) — show viewers where data comes from
-- [../integrations/overview.md](../integrations/overview.md) — Data Platform sources
+- ../integrations/overview.md — Data Platform sources

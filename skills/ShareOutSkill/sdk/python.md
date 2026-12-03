@@ -129,4 +129,4 @@ Same applies to other WASM/storage-touching libraries (SQL.js, DuckDB-WASM). Pre
 ## Related
 
 - [SDK Overview](overview.md) - Loading, initialization, errors
-- [Integrations](../integrations/overview.md) - Data Platform connections to feed Python
+- Integrations - Data Platform connections to feed Python

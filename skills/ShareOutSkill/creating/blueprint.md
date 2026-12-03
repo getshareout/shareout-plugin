@@ -187,7 +187,7 @@ Label above input, errors inline, never `alert()`. Deeper: [../patterns/forms.md
 
 For pitches and proposals — high craft, narrative flow. Two routes:
 
-- **Native slides module** (presenter mode, viewer analytics, tracked links): [../modules/slides/overview.md](../modules/slides/overview.md).
+- **Native slides module** (presenter mode, viewer analytics, tracked links): ../modules/slides/overview.md.
 - **Bespoke single-page deck** (full creative control): use the base skeleton with the bespoke elevated look from [design-choice.md](design-choice.md#3-bespoke-elevated-look) — committed aesthetic, oversized type, one idea per section, motivated motion.
 
 ## Before you publish

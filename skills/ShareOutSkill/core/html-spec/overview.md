@@ -88,7 +88,7 @@ Before generating any ShareOut artifact, verify ALL of these:
 
 ## Related Files
 
-- [Visual Editor (Live Studio)](../../core/editor.md) — `/a/{slug}/edit` studio, Agent/Inspect/Data rail
+- Visual Editor (Live Studio) — `/a/{slug}/edit` studio, Agent/Inspect/Data rail
 - [Manifest Structure](manifest.md) - Data source declarations
 - [Bindings](bindings.md) - Binding syntax and formats
 - [Templates](templates.md) - Repeating content and charts

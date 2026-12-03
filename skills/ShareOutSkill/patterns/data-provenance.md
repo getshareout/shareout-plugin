@@ -108,10 +108,10 @@ Who sees what:
 | Anyone who can open the page (incl. a public link) | labels, kinds, where it comes from, freshness, what each source feeds — refreshes as "updated automatically, daily at 06:00 UTC" |
 | People tied to the page or its workspace (collaborators, members, guests) | + who refreshes it (`by the job “Ads diario”`) — name jobs and AI tasks so they read well to clients |
 | Editors / workspace admins | + `query`, `tables`, `replication`, the connection and its credential scope, every job/crew and its status |
-| Viewers under an [access policy](../core/access-policy.md) | only what the page source names; no job/crew names, no timing beyond scheduled refreshes |
+| Viewers under an access policy | only what the page source names; no job/crew names, no timing beyond scheduled refreshes |
 
 The same list is an API: `GET /v1/artifacts/{id}/sources`
-([api/artifacts.md](../api/artifacts.md#get-v1artifactsidsources--where-a-pages-data-comes-from)),
+(api/artifacts.md),
 and Studio and the editor show it in their **Data** tabs.
 
 ### In-page drawer (optional)
@@ -160,7 +160,7 @@ A compact footer is appended: `_Source: acme_snowflake · as of 2026-06-22_` plu
 **Tables**, **Columns**, and **Filters** lines when provided. When only a query is
 passed (no structured fields), the one-line query is clipped into the footer instead.
 The crew is also instructed to state the source + as-of in its narrative. For recurring
-delivery, store the same fields in the [`query_snapshot`](../api/jobs.md#querysnapshotconfig)
+delivery, store the same fields in the `query_snapshot`
 job config — `tables`/`columns`/`filters` are resolved from the snapshot when omitted.
 
 ## Checklist
@@ -178,5 +178,5 @@ job config — `tables`/`columns`/`filters` are resolved from the snapshot when 
 
 - [Manifest](../core/html-spec/manifest.md#provenance-where-the-data-comes-from)
 - [Connections](../sdk/connections.md) — live query + materialize
-- [Crew](../agents/crew.md) — refresh → narrate → deliver
-- [Jobs: query_snapshot](../api/jobs.md#querysnapshotconfig) — scheduled refresh
+- Crew — refresh → narrate → deliver
+- Jobs: query_snapshot — scheduled refresh

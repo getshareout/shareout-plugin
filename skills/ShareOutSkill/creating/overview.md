@@ -6,16 +6,16 @@ Think of it as a boutique studio intake: understand the *why* and *who* before t
 
 ## The flow
 
-1. **Check workspace knowledge first.** If the artifact belongs to a workspace, pull its context files before anything else — house style, brand voice, data notes, and connectors live there and **override the defaults below**. Fetch `GET /v1/skill?workspace={slugOrId}` (Bearer token) for the bundled `workspace-context.md`, or read context files directly (`GET /v1/workspaces/{id}/context/{name}`, entry defaults to `index.md`). See [../team/workspace-context.md](../team/workspace-context.md). Personal (non-workspace) artifacts skip this.
+1. **Check workspace knowledge first.** If the artifact belongs to a workspace, pull its context files before anything else — house style, brand voice, data notes, and connectors live there and **override the defaults below**. Fetch `GET /v1/skill?workspace={slugOrId}` (Bearer token) for the bundled `workspace-context.md`, or read context files directly (`GET /v1/workspaces/{id}/context/{name}`, entry defaults to `index.md`). See ../team/workspace-context.md. Personal (non-workspace) artifacts skip this.
 2. **Discovery — ask before building.** Establish why, who, what data, what-after-publish, and which design system. See [discovery.md](discovery.md). Don't generate until these are answered (or deliberately inferred — see *Adaptive depth*).
 3. **Design choice.** Pick the design language: ShareOut default, workspace house style, or a bespoke elevated look. See [design-choice.md](design-choice.md).
 4. **Lock the stack.** Clean, separated files (`index.html` + `styles.css` + `app.js` + assets) on a fixed, platform-safe combo — all references **relative** so it works when published. Do not improvise the architecture. See [stack.md](stack.md).
 5. **Pick capabilities.** Choose the smallest set of SDK stores that fit the data answer. See the Data Choice ladder in [../SKILL.md](../SKILL.md#data-choice) and [../sdk/overview.md](../sdk/overview.md). Declare every store in the manifest.
-6. **Pick destination.** What happens after publish drives this — share link only, scheduled delivery, Slack/email, metric alert, inbound email, or AI chat. See [../api/destinations.md](../api/destinations.md), [../api/jobs.md](../api/jobs.md), [../agents/crew.md](../agents/crew.md).
-7. **Decide placement.** Which workspace, folder, and visibility. Personal artifacts default to no folder; Teams artifacts can be foldered. See [../api/folders.md](../api/folders.md) and [../team/folders.md](../team/folders.md).
+6. **Pick destination.** What happens after publish drives this — share link only, scheduled delivery, Slack/email, metric alert, inbound email, or AI chat. See ../api/destinations.md, ../api/jobs.md, ../agents/crew.md.
+7. **Decide placement.** Which workspace, folder, and visibility. Personal artifacts default to no folder; Teams artifacts can be foldered. See ../api/folders.md and ../team/folders.md.
 8. **Build from a skeleton.** Start from a known-good base, never a blank file. See [blueprint.md](blueprint.md).
 9. **Self-QA gate.** Run the pre-ship checklist. Do not publish until it passes. See [pre-ship.md](pre-ship.md).
-10. **Publish.** Pipe the payload to `curl` (Cloudflare blocks Python `urllib` with `403 error code: 1010`). See [Publishing](../SKILL.md#publishing) and [../api/artifacts.md](../api/artifacts.md). Share the one-line `editor_readiness` summary the publish returns.
+10. **Publish.** Pipe the payload to `curl` (Cloudflare blocks Python `urllib` with `403 error code: 1010`). See [Publishing](../SKILL.md#publishing) and ../api/artifacts.md. Share the one-line `editor_readiness` summary the publish returns.
 
 ## Decision record
 

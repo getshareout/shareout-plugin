@@ -124,4 +124,4 @@ Declare each realtime doc id in your manifest (see [overview.md](overview.md#man
 ## Related
 
 - [Tables](table.md) - For structured non-collaborative data
-- [Modules: Slides](../modules/slides/data-model.md) - Y.js in presentations
+- Modules: Slides - Y.js in presentations
