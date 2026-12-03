@@ -503,24 +503,37 @@ Transitioning **into** `public` may run an automated content-safety check. If it
 
 `/a/{slug}/` shows the page under a slim ShareOut header. Signed-in viewers see the page's name with a favorite star next to it, its owner and version, then **Schedule**, **Comments**, **Data** (when the page shows data) and **Share**. All of them open in the same side panel on the right, one at a time, with the page still visible. The name opens a menu with **Follow a number** and **Skills N** when the artifact has attached skills (a read-only panel linking to each skill — skills do not load into visitor chat). Editing, stats and settings live in ShareOut (`/home#a/{slug}`), not in the viewer. Visitors without an account see the name and **Comments** when comments are on. The header shows on phones too, with icon-only buttons.
 
-**Schedule** opens in the side panel to create recurring delivery via **email**, **Slack**, or **Telegram** — no API calls needed. Owners and editors can schedule to other recipients; anyone else signed in subscribes **to themselves** only (their own inbox, Slack DM, or linked Telegram chat). Jobs created from the header use the same `POST /v1/jobs` actions documented in [jobs.md](jobs.md). Owners hide the header from ShareOut (**Details → More → ShareOut bar**) or by writing the reserved JSON key `_viewer_config`:
+**Schedule** opens in the side panel to create recurring delivery via **email**, **Slack**, or **Telegram** — no API calls needed. Owners and editors can schedule to other recipients; anyone else signed in subscribes **to themselves** only (their own inbox, Slack DM, or linked Telegram chat). Jobs created from the header use the same `POST /v1/jobs` actions documented in [jobs.md](jobs.md).
+
+Owners and editors hide the whole header, or single buttons in it, from ShareOut (**Details → More → ShareOut bar**, with one switch per button under "What visitors see in the ShareOut bar"), over MCP (`set_page_header`; `get_page_header` reads it), or by writing the reserved JSON key `_viewer_config`:
 
 ```json
 {
-  "hide_toolbar": false
+  "hide_toolbar": false,
+  "hide_assistant": true,
+  "hide_comments": false
 }
 ```
 
 | Field | Default | Effect |
 |-------|---------|--------|
-| `hide_toolbar` | `false` | When `true`, the header is not rendered at all |
+| `hide_toolbar` | `false` | When `true`, the header is not rendered at all, whatever the keys below say (the Data pill goes too) |
+| `hide_assistant` | `false` | No **Assistant** button and no assistant panel |
+| `hide_comments` | `false` | No **Comments** button, panel or pins on the page. Existing comments are kept and come back when it is turned on again. A visitor without an account then sees no header at all |
+| `hide_share` | `false` | No **Share** button (the share panel can't be opened from the viewer) |
+| `hide_schedule` | `false` | No **Schedule** button or panel |
+| `hide_data` | `false` | No **Data** pill or Data sources panel |
+| `hide_follow` | `false` | No **Follow a number** in the name's menu |
+| `hide_favorite` | `false` | No favorite star |
+
+A missing key means shown. `PUT` replaces the whole value, so send every key you want to keep:
 
 ```http
 PUT /v1/data/{artifactId}/json/_viewer_config
 Authorization: Bearer so_xxx
 Content-Type: application/json
 
-{ "hide_toolbar": true }
+{ "hide_toolbar": false, "hide_assistant": true }
 ```
 
 Stored in the artifact mini-store; cached in KV for serve performance.
@@ -614,7 +627,7 @@ GET /v1/artifacts/{id}/analytics?range=7
 Authorization: Bearer {token}
 ```
 
-Returns `totalViews`, `uniqueVisitors`, daily breakdown, top referrers, top countries, and **`viewerTracking`** — per-viewer rows for every invited collaborator or authenticated viewer (email, display name, role, `hasViewed`, `firstViewedAt`, `lastViewedAt`, `viewCount`). The artifact owner is excluded. `viewerTracking` is filled only for the page's owner and editors and its workspace's owners and admins; anyone else who may read the page gets the counts with `viewerTracking: []`. Also surfaced in Home artifact detail, the viewer toolbar for signed-in owners, and the Inspector **Details** tab.
+Returns `totalViews`, `uniqueVisitors`, daily breakdown, top referrers, top countries, and **`viewerTracking`** — per-viewer rows for every invited collaborator or authenticated viewer (email, display name, role, `hasViewed`, `firstViewedAt`, `lastViewedAt`, `viewCount`). The artifact owner is excluded. `viewerTracking` is filled only for the page's owner and editors and its workspace's owners and admins; anyone else who may read the page gets the counts with `viewerTracking: []`. Also surfaced in Home artifact detail, the viewer toolbar for signed-in owners, and the Inspector **Details** tab. Over MCP: `page_stats` (this route, same gate and `viewerTracking` rule, bounded to top 10 lists and 25 viewers) and `my_stats` (the account roll-up above).
 
 **The people in that list are told.** Whenever someone signed in (other than the owner) or a space guest opens the page, the viewer shows them one line at the bottom: *Whoever manages this page can see when you open it.* (es: *Quien administra esta página puede ver cuándo la abrís.*). It is drawn by the viewer, outside the page's frame, so the page's code cannot hide it and no setting removes it (hidden toolbar, hidden footer, Home's preview). Anonymous visits only add to the counts above and show no line.
 

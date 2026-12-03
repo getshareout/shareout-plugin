@@ -94,6 +94,9 @@ There is no public hosted default — resolve origin or deploy first.
 | Watch a table metric for sharp moves (bell only) | [api/metric-watch.md](api/metric-watch.md) | [patterns/dashboards.md](patterns/dashboards.md#one-click-metric-watches-simpler) |
 | Turn a dashboard into a slides deck (Present this) | [core/workspace-home.md](core/workspace-home.md#present-this-ai-deck) | [api/artifacts.md](api/artifacts.md#present-this-ai-slides-deck) |
 | Account analytics (views, visitors, per-viewer breakdown, performance) | [api/artifacts.md](api/artifacts.md#analytics) | [modules/_shared/publishing.md](modules/_shared/publishing.md#monitoring--stats), [core/workspace-home.md](core/workspace-home.md) |
+| Page / workspace view stats from Claude or ChatGPT (`page_stats`, `my_stats`) | [integrations/mcp-connector.md](integrations/mcp-connector.md) | [api/artifacts.md](api/artifacts.md#analytics) |
+| Hide the ShareOut bar or single header buttons (assistant, comments, share, schedule, data, follow, favorite) | [api/artifacts.md](api/artifacts.md#viewer-header-shareout-chrome) | [integrations/mcp-connector.md](integrations/mcp-connector.md) (`set_page_header`) |
+| Add a data connector by chat (`add_connection`, `test_connection`; keys in chat stay in its history) | [integrations/mcp-connector.md](integrations/mcp-connector.md) | [integrations/databases-and-storage.md](integrations/databases-and-storage.md) |
 | Follow a number / watch a dashboard value | [api/metric-alerts.md](api/metric-alerts.md) | [api/metric-watch.md](api/metric-watch.md) · [api/jobs.md](api/jobs.md) |
 | Slack channel post / DM / snapshot | [integrations/slack.md](integrations/slack.md) | [api/jobs.md](api/jobs.md#slackconfig), [agents/slack.md](agents/slack.md) |
 | Connect a workspace to Slack | [integrations/slack.md](integrations/slack.md) | [integrations/overview.md](integrations/overview.md) |
