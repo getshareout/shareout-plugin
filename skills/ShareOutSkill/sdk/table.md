@@ -131,6 +131,30 @@ const pendingCount = await tasks.count({ status: 'pending' });
 const allStatuses = await tasks.distinct('status');
 ```
 
+## Live changes
+
+`subscribe(cb)` calls `cb` whenever the table changes: from another tab, another person, an agent
+or the API. It returns a function that stops listening. All subscriptions on a page share one
+connection, which reconnects by itself.
+
+```javascript
+const orders = sdk.table('orders');
+const off = orders.subscribe(async (change) => {
+  // change = { table, op: 'insert' | 'update' | 'delete' | 'drop' | 'resync', keys? }
+  const res = await orders.changedRows(change);  // reads only those rows, with your access
+  if (!res) return render(await orders.find().exec());  // no keys: read again
+  res.rows.forEach(upsertRow);
+  res.removed.forEach(removeRow);
+});
+```
+
+A change never carries row data, only which rows changed; `changedRows` reads them through the
+usual access checks. `keys` is left out for a delete by filter, a dropped table, a page with a
+row-level access policy, and big batches; `resync` comes after a lost connection. Own tables only
+(not `sdk.workspace.table`), up to 10 tables per page. The connection authenticates with a
+5-minute socket token the SDK asks for (`POST /v1/data/{artifact}/sockets?t=<tables>`), so it
+works on private and workspace pages too.
+
 ## Manifest Declaration
 
 Declare each table's schema in your manifest (see [overview.md](overview.md#manifest-declaration)):
