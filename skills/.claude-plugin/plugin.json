@@ -1,7 +1,7 @@
 {
   "name": "shareout",
   "displayName": "ShareOut",
-  "version": "2.90.0",
+  "version": "2.91.0",
   "description": "Publish what Claude builds as a live page with a link: HTML apps, dashboards, forms and documents, with versions, comments, sharing and workspace knowledge. ShareOut counts page views. When the visitor is signed in, a guest, or opens a tracked, delivery or one-time link, whoever shared the page can see when they opened it (tracked and one-time links add details such as device and country), and the visitor is told so on the page, in a line the owner cannot remove.",
   "author": {
     "name": "ShareOut",
