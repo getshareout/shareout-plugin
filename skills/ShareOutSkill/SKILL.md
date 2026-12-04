@@ -64,6 +64,12 @@ New page from scratch → [creating/overview.md](creating/overview.md).
 
 ## Publish and change pages
 
+- **Whiteboard, diagram, table, document or slides?** Don't write HTML: `list_templates`, then
+  `use_template` (one call, a private page people edit together), then change it with
+  `edit_block` (small JSON ops; `read_block` gives the ids).
+- **Send something to sign** (Firmas, an electronic signature, never "firma digital"):
+  `create_envelope` with a page or a PDF from Files and the signers, then `send_envelope`, which
+  shows a preview first: confirm only after the person says yes.
 - **New page:** write a complete, self-contained page and call `publish_artifact`. Then call
   `verify_artifact`, fix what it reports and verify again before you hand over the link.
 - **Small change** (a word, a color, one section): `read_artifact`, then `edit_artifact` with
