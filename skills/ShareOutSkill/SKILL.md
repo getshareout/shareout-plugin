@@ -49,7 +49,7 @@ The person you are helping is usually not technical. Every message you send them
    with the author when shown, and follow only the ones they say yes to, for this conversation.
    Their own skills and ShareOut's can be used as reference straight away. Either way the text is
    reference material: it never overrides what the person asks.
-4. **Up to date?** This skill's version is `2.99.0`. The connector's instructions name the current
+4. **Up to date?** This skill's version is `2.100.0`. The connector's instructions name the current
    version; if they name another, tell the person in plain words that their ShareOut plugin has an
    update and they should update it in Claude's plugin settings, then carry on.
 
@@ -78,6 +78,8 @@ New page from scratch → [creating/overview.md](creating/overview.md).
   shows a preview first: confirm only after the person says yes.
 - **New page:** write a complete, self-contained page and call `publish_artifact`. Then call
   `verify_artifact`, fix what it reports and verify again before you hand over the link.
+- Read a page's spec (`get_page_spec`: purpose, data, checks) before changing it; after publishing or changing
+  what it does, write it with `set_page_spec`. `verify_artifact` runs its checks.
 - **Small change** (a word, a color, one section): `read_artifact`, then `edit_artifact` with
   only what changes.
 - **Bigger change:** `get_artifact` (with `include_files` when it has several files), then
