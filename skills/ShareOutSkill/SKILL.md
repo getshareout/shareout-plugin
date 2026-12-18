@@ -10,7 +10,7 @@ forms, reports and documents, with data that persists, versions, comments and sh
 plugin adds the ShareOut connector; everything below runs through its tools (`publish_artifact`,
 `edit_artifact`, `list_artifacts`, …). No token, key or credentials file is ever needed.
 
-**No ShareOut account yet?** New accounts are by invitation: send the person to
+**No ShareOut account yet?** On shareout.site, anyone can create a free workspace at https://try.shareout.site/ (one per person, within the free plan's limits, such as a monthly AI limit). Any other new account is by invitation: send the person to
 https://shareout.site/request-demo/?from=skill to ask for one.
 
 > **Tell us how to make ShareOut better. We read every note.** Whenever ShareOut gets in your
