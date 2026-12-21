@@ -88,7 +88,7 @@ New page from scratch → [creating/overview.md](creating/overview.md).
   `update_artifact` with the whole new page and `base_version` set to the version you read.
 - **Several pages:** pass `files: [{ path, content }]` with `index.html` first and link them with
   relative links ([core/html-spec/pages.md](core/html-spec/pages.md)).
-- **History:** `list_versions`; `restore_version` brings an old one back as a new version
+- **History:** `list_versions`; `restore_version` brings an old one back as a new version; `list_data_versions` / `restore_data_version` go back to an earlier upload of a table
   (confirm with the person first).
 - Anything that reaches other people (inviting, sharing outside the team, sending a message,
   posting a comment) or can't be undone: the tool shows a preview first; show it to the person and
